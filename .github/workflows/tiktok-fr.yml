@@ -5,8 +5,6 @@ name: Sleepy Mimo - TikTok en français
 # Elle ne publie rien : les vidéos et les légendes sont sur la branche « tiktok-du-jour » et dans l'artefact « tiktok-du-jour »
 # (à poster par toi, après validation).
 on:
-  schedule:
-    - cron: "37 5 * * *"    # tous les jours vers 6h37 à Paris : les vidéos sont prêtes le matin
   workflow_dispatch:
     inputs:
       count:
