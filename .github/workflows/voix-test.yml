@@ -1,0 +1,54 @@
+name: Voix test (tunisien puis marocain)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer edge-tts
+        run: pip install edge-tts
+      - name: Générer les essais (tunisien d'abord, puis marocain)
+        run: |
+          mkdir -p voix-test
+          python - <<'PY'
+          import asyncio, edge_tts
+
+          TN = "مرحبا، أنا سعد. الليلة سمعت حاجة غريبة برشا، وما نجمتش نرقد. اللي صار بعد، ما نساهوش عمري."
+          MA = "السلام، أنا سعد. هاد الليلة سمعت شي حاجة غريبة بزاف، وما قدرتش نعس. اللي وقع من بعد، عمري ما غانساه."
+          ESSAIS = [
+              ("1_tunisien_homme", "ar-TN-HediNeural", TN),
+              ("2_tunisien_femme", "ar-TN-ReemNeural", TN),
+              ("3_marocain_homme", "ar-MA-JamalNeural", MA),
+              ("4_marocain_femme", "ar-MA-MounaNeural", MA),
+          ]
+
+          async def main():
+              for nom, voix, texte in ESSAIS:
+                  try:
+                      await edge_tts.Communicate(texte, voix).save(f"voix-test/{nom}.mp3")
+                      print("ok", nom, voix)
+                  except Exception as e:
+                      print("ECHEC", nom, voix, repr(e)[:300])
+
+          asyncio.run(main())
+          PY
+          ls -la voix-test
+      - name: Publier les essais sur la branche voix-test
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan voix-test
+          git rm -rf . >/dev/null 2>&1 || true
+          git add voix-test
+          git commit -m "Essais de voix tunisienne et marocaine"
+          git push --force origin voix-test
