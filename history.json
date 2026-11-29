@@ -420,6 +420,45 @@
      "video_id": null
     }
    ]
+  },
+  {
+   "date": "2026-11-29",
+   "run": "46292636525",
+   "long": {
+    "title": "A Picnic on the Clouds 🌟 Episode 8 | Sleepy Mimo Bedtime Story & Sing-Along",
+    "theme": "forest",
+    "story": "s1e08",
+    "episode": 8,
+    "originals": [
+     "Mimo's Pillow Serenade",
+     "Mimo's Stardust Nap Song",
+     "Mimo's Pillow Song",
+     "Mimo's Twinkly Lullaby",
+     "Mimo's Dreamy Serenade",
+     "Mimo's Feather Goodnight"
+    ],
+    "video_id": "lNToWePaFcw"
+   },
+   "shorts": [
+    {
+     "title": "A Picnic on the Clouds (Part 1) 🌙 Sleepy Mimo Episode 8 #shorts #kids",
+     "theme": "moon",
+     "song": "Mimo's Pillow Melody",
+     "video_id": "6ioXUznZ9_4"
+    },
+    {
+     "title": "A Picnic on the Clouds (Part 2) 🌙 Sleepy Mimo Episode 8 #shorts #kids",
+     "theme": "clouds",
+     "song": "Mimo's Moonbeam Nap Song",
+     "video_id": "O7Hhv3mZWSo"
+    },
+    {
+     "title": "A Picnic on the Clouds (Part 3) 🌙 Sleepy Mimo Episode 8 #shorts #kids",
+     "theme": "rain",
+     "song": "Mimo's Feather Song",
+     "video_id": "EGc4pqhNHQg"
+    }
+   ]
   }
  ]
 }
