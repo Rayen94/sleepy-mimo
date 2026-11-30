@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install edge-tts faster-whisper
+      - run: pip install edge-tts edge-tts
       - run: python voix-serie/gen.py "${{ inputs.fichier }}" sortie
       - name: Publier
         run: |
